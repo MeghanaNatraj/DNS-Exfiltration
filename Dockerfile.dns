@@ -1,0 +1,21 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Update and install dnsmasq + tcpdump + basic tools
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends dnsmasq tcpdump iproute2 iputils-ping net-tools ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends dnsmasq tcpdump iproute2 iputils-ping net-tools ca-certificates \
+                                   python3 python3-pip python3-scapy && \
+    rm -rf /var/lib/apt/lists/*
+
+# Copy our dnsmasq configuration
+COPY dnsmasq.conf /etc/dnsmasq.conf
+
+# Expose DNS UDP port
+EXPOSE 53/udp
+
+CMD ["tail", "-f", "/dev/null"]
